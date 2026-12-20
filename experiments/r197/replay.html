@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>织 · R197 认知实验记录</title>
+<style>
+:root{color-scheme:light;--ink:#1c3438;--muted:#53696a;--paper:#f5f4ee;--line:#d5dedb;--a:#126653;--b:#384c91}
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;font:15px/1.6 system-ui,sans-serif;color:var(--ink);background:var(--paper);padding:30px 20px 60px}h1,h2,p{margin:6px 0}h1{font:700 clamp(28px,4.4vw,43px)/1.4 system-ui}h2{font-size:22px}.eyebrow{font-size:13px;letter-spacing:2px;color:var(--a);font-weight:bold}strong{color:var(--a)}.note,small{color:var(--muted);font-size:14px}button,select{font:inherit;border-radius:7px;border:1px solid #b5c6c3;padding:6px 10px;background:white;color:var(--ink);cursor:pointer}button:hover,.selected{background:var(--a);color:white;border-color:var(--a)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:13px 0}.scroll{overflow:auto;border-radius:12px;background:white;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}th,td{text-align:right;padding:9px 13px;border-bottom:1px solid #e6eae5}th{background:#eaefe9;font-size:13px;color:#496365}tr:last-child td{border:none}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td button{font-size:14px;padding:2px 8px;border:none;font-weight:600;color:var(--a);font-variant-numeric:tabular-nums}td button.v{color:var(--b)}td button:hover{color:white}.bar{background:linear-gradient(90deg,#d9f0e8 var(--w),white var(--w))}.bar.v{background:linear-gradient(90deg,#e2e8fd var(--w),white var(--w))}.bar.focus,.bar:hover{color:white;background:var(--ink)}tr.active{background:#fff3d6}.line{margin:26px 0;border-top:1px solid #b6c8c3}.card{padding:15px;flex:1;min-width:min(330px,100%);background:white;border:1px solid var(--line);border-radius:12px}.good{color:#065e46}.wrong{color:#b43226}code{font:15px/1.9 ui-monospace,monospace;overflow-wrap:anywhere;word-break:normal}mark{background:#ffe6a7;color:#674514;border-radius:3px;padding:1px 3px}.answers{border-top:1px solid #dbe2dd;padding-top:10px;margin-top:10px}.swatch{display:inline-block;vertical-align:middle;width:16px;height:16px;border:1px solid #778;border-radius:4px}.frames{display:flex;gap:5px;margin:5px 0 10px}.frames figure{margin:0;flex:1;max-width:240px}canvas{width:100%;height:auto;image-rendering:pixelated;display:block;border-radius:4px}figcaption{color:#637678;font-size:12px}.back{margin-left:auto}#samples{align-items:stretch}.notice{border-left:4px solid var(--a);padding-left:12px;color:var(--muted)}#legend{font-size:13px;color:#506064}.compact{margin-top:6px}.metric{font-weight:650}#detail{scroll-margin-top:15px}
+</style>
+<div class="eyebrow">WEAVE　 /　 CORTEX v3.3　 /　 R197</div>
+<h1>同一件事，改一个条件</h1>
+<p>18 项独立训练，8 项增加视觉版本。每次训练 73,728 题，三次初始化。点击分数看原题和回答。</p>
+<div class="row"><label>表内显示　<select id="what"><option value="both">两问全对率</option><option value="accuracy">单题准确率</option><option value="min_both">三个种子中最低的两问全对率</option></select></label>
+<label>训练种子　<select id="seed"><option value="-1">三次均值</option><option value="0">2026</option><option value="1">2027</option><option value="2">2028</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>编号</th><th>最小操作</th><th>符号常规</th><th>符号迁移</th><th>视觉常规</th><th>视觉迁移</th><th>视觉四问 · 常规</th><th>视觉四问 · 迁移</th></tr></thead><tbody id="main"></tbody></table></div>
+<p class="note">每套卷 1,024 对，两题独立作答。符号题仅改动部分已知条件或问题。视觉题用相同问题配两幅不同画面，四问再要求同一幅图换一个问题也答对。各任务的难度和答案空间不同。横线表示未设该版本。</p>
+<div class="line"></div>
+<section id="detail">
+<div class="row"><h2 id="name"></h2><button class="back" id="up">返回总表 ↑</button></div>
+<p id="why"></p><p id="change" class="notice"></p>
+<div class="scroll compact"><table><thead id="subhead"></thead><tbody id="seeds"></tbody></table></div>
+<div class="row"><select id="job" aria-label="题型"></select><select id="split" aria-label="试卷"><option value="test">常规卷</option><option value="transfer">迁移卷</option></select><select id="run" aria-label="训练种子"><option value="0">种子 2026</option><option value="1">种子 2027</option><option value="2">种子 2028</option></select></div>
+<div class="row"><button id="prev">上一对</button><select id="sample" aria-label="题号"></select><button id="next">下一对</button><button id="error">看答错的题</button><button id="right">看答对的题</button></div>
+<p class="note" id="notice"></p><div class="row" id="samples"></div>
+<p id="legend"></p><p class="note">回放收录每份卷前 32 对，并补入各次训练的第一组全对及第一组未全对样本。表中成绩使用完整答卷。助记词是整数编号的显示方式。图片按原始 RGB 像素放大，视频逐帧展开。所有问题都从空白状态独立作答。</p></section>
+<script>
+const D=/*R197_DATA*/,RGB=/*RGB*/;
+const g=id=>document.getElementById(id),pct=x=>(100*x).toFixed(2)+'%',kjob=g('job'),split=g('split'),sel=g('sample'),run=g('run'),seed=g('seed'),what=g('what');
+const keys=Object.keys(D).sort((a,b)=>a.slice(1).localeCompare(b.slice(1))||a.localeCompare(b));
+const code=k=>'R197.'+k.slice(1)+(k[0]==='v'?' 视觉':' 符号');
+keys.forEach(k=>kjob.add(new Option(code(k)+' · '+D[k].title,k)));
+function main(){
+ let lines='';
+ for(let i=1;i<=18;i++){
+  const n=String(i).padStart(2,'0'),a='s'+n,b='v'+n;
+  if(!D[a])continue;
+  let t='<td>'+n+'</td><td>'+D[a].title+'</td>';
+  for(const k of [a,b,b+'4'])for(const sp of ['test','transfer']){
+   const tag=k.slice(0,3),d=D[tag],metric=k.length===4?'four':what.value;
+   if(!d){t+='<td>—</td>';continue}
+   const v=metric==='min_both'?d[sp].min_both:(seed.value==='-1'?d[sp]:d.runs[+seed.value][sp])[metric];
+   t+='<td><button data-k="'+tag+'" data-s="'+sp+'" class="bar '+tag[0]+'" style="--w:'+(100*v)+'%">'+pct(v)+'</button></td>';
+  }
+  lines+='<tr>'+t+'</tr>';
+ }
+ g('main').innerHTML=lines;
+ for(const btn of g('main').querySelectorAll('button'))btn.onclick=()=>{kjob.value=btn.dataset.k;split.value=btn.dataset.s;if(seed.value!=='-1')run.value=seed.value;load();g('detail').scrollIntoView()};
+}
+function load(){
+ const k=kjob.value,d=D[k],s=split.value,vis=k[0]==='v';
+ g('name').textContent=code(k)+'　'+d.title;
+ g('why').textContent=d.purpose+'。两题的变化为'+d.intervention+'。';
+ g('change').textContent='迁移卷额外改变了条件 · '+d.transfer_change;
+ const cols=vis?['种子','单题','固定问题换图','固定图换问题','四问全对','遮图双问','遮题双问']:['种子','单题','两问全对','两问回答相同','验证双问首次过 95%'];
+ g('subhead').innerHTML='<tr>'+cols.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ g('seeds').innerHTML=d.runs.map(r=>{const a=r[s],v=vis?[r.seed,...[a.accuracy,a.both,a.query_both,a.four,a.blank_both,a.noquery_both].map(pct)]:[r.seed,pct(a.accuracy),pct(a.both),pct(a.unchanged),r.first95?r.first95+' 步':'未达'];return '<tr>'+v.map(z=>'<td>'+z+'</td>').join('')+'</tr>'}).join('');
+ sel.innerHTML='';d.examples[s].forEach((a,i)=>sel.add(new Option('卷内第 '+a.n+' 对',String(i))));sel.value='0';draw();
+}
+function render(canvas,item){
+ const [count,palette,text]=item,raw=atob(text);
+ const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(32,32),target=Number(canvas.dataset.t);
+ let pos=0;
+ for(let j=0;j<raw.length;j+=4){
+  let col=palette[raw.charCodeAt(j)+256*raw.charCodeAt(j+1)],len=raw.charCodeAt(j+2)+256*raw.charCodeAt(j+3);
+  let start=Math.max(pos,target*1024),end=Math.min(pos+len,(target+1)*1024);
+  for(let i=start;i<end;i++){let u=4*(i-1024*target);pixels.data[u]=col[0];pixels.data[u+1]=col[1];pixels.data[u+2]=col[2];pixels.data[u+3]=255}
+  pos+=len;
+ }
+ ctx.putImageData(pixels,0,0);
+}
+function draw(){
+ const k=kjob.value,d=D[k],r=+run.value,e=d.examples[split.value][+sel.value];
+ const word=v=>d.labels[v]||(v>=64&&v<192?'e'+v:'#'+v);
+ function label(v){return (['v03','v05','v06'].includes(k)&&v>=192&&v<=207?'<i class="swatch" style="background:rgb('+RGB[v-192].join(',')+')"></i> ':'')+word(v)}
+ const prompt=(x,z)=>'<code>'+x.map((v,i)=>v===z[i]?word(v):'<mark>'+word(v)+'</mark>').join(' ')+'</code>';
+ const reply=(p,y)=>'<div class="answers">标准答案 '+label(y)+'　<strong class="'+(y===p?'good':'wrong')+'">织答 '+label(p)+(y===p?' ✓':' ✗')+'</strong></div>';
+ g('notice').textContent='';
+ g('samples').innerHTML=[0,1].map(i=>{
+  let t='<div class="card"><small>'+(e.frames?'画面':'题')+' '+(i+1)+'</small>';
+  if(e.frames){
+   t+='<div class="frames">'+Array.from({length:e.frames[i][0]},(_,f)=>'<figure><canvas width="32" height="32" data-i="'+i+'" data-t="'+f+'"></canvas><figcaption>帧 '+(f+1)+'</figcaption></figure>').join('')+'</div>';
+   t+=prompt(e.x[i],e.q[i])+reply(e.p[r][i],e.y[i])+(e.live[r][i]===e.p[r][i]?'':'<small>上方为冻结重放，训练结束时答 '+label(e.live[r][i])+'</small>')+'<br>'+prompt(e.q[i],e.x[i])+reply(e.b[r][i],e.a[i]);
+  }else t+='<p>'+prompt(e.x[i],e.x[1-i])+'</p>'+reply(e.p[r][i],e.y[i]);
+  return t+'</div>';
+ }).join('');
+ for(const cv of g('samples').querySelectorAll('canvas'))render(cv,e.frames[+cv.dataset.i]);
+ g('legend').textContent=({v03:'颜色查询针对图形的左半或右半。',v05:'CW 表示顺时针角度，P 的两位数为行和列。',v06:'示范旋转前、旋转后、新图依次排列。P 表示旋转后的行和列。',v09:'蓝色键表示拨动，橙色灯表示响应。开关和灯均从左向右编号。',v11:'先确定圆形或方形进入哪只箱子，再看箱子移动到了哪侧。',v12:'白色眼睛表示看见了这次球的移动。槽位从左往右编号。',v13:'从底部走向指定颜色。交叉处直行。LEFT 和 RIGHT 后是入口名称。',v14:'橙色端头、蓝色柄、粉色抓取器。四个名字依次是左上、右上、左下、右下。',s01:'前 30 个符号两两表示一条边。最后一个符号给出起点，求四步后的位置。',s02:'FIT_FAIL 表示左边放不进右边。HOLD_FAIL 表示左边装不下右边。',s05:'示范前后和新图各有九个符号，按行排列。P 表示行和列。',s06:'从前两张图推断转角，在第三张图应用。每九个实体按行组成一张图。'})[k]||'';
+}
+function advance(step){const n=sel.options.length;sel.value=String((+sel.value+step+n)%n);draw()}
+function seek(want){
+ const r=+run.value,arr=D[kjob.value].examples[split.value];
+ for(let j=1;j<=arr.length;j++){
+  const e=arr[(+sel.value+j)%arr.length];
+  if([0,1].every(i=>e.p[r][i]===e.y[i]&&(!e.frames||e.b[r][i]===e.a[i]))===want){advance(j);return}
+ }
+ g('notice').textContent='本卷没有这样的题组。';
+}
+g('prev').onclick=()=>advance(-1);g('next').onclick=()=>advance(1);g('error').onclick=()=>seek(false);g('right').onclick=()=>seek(true);g('up').onclick=()=>window.scrollTo(0,0);
+what.onchange=seed.onchange=main;kjob.onchange=split.onchange=load;run.onchange=sel.onchange=draw;
+kjob.value=D.v12?'v12':(D.v03?'v03':keys[0]);main();load();
+</script></html>

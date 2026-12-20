@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 258" width="920" height="258" role="img" aria-labelledby="title">
+<title id="title">首拍写入跨词记忆，后三拍以不断更新的查询读取它，汇集各拍的领地电位</title>
+<defs>
+ <marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#334155"/></marker>
+ <marker id="b" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#146790"/></marker>
+</defs>
+<g font-family="Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="17" fill="#203245">
+<rect width="920" height="258" rx="12" fill="#f6f8fa"/>
+<g stroke="#146790" stroke-width="2" fill="none" marker-end="url(#b)">
+<path d="M110 36H170"/><path d="M716 36H797"/><path d="M203 104V60"/>
+<path d="M355 58V101"/><path d="M507 58V101"/><path d="M659 58V101"/></g>
+<rect x="170" y="14" width="546" height="44" rx="8" fill="#dcecf5"/>
+<g fill="#11577b"><text x="58" y="42">上一词记忆</text><text x="443" y="42" font-weight="bold">共享记忆 Bₜ　·　首拍写入，随后保持</text><text x="853" y="42">传给下一词</text></g>
+<g fill="#fff" stroke="#b3c2ce"><rect x="143" y="103" width="120" height="66" rx="7"/><rect x="295" y="103" width="120" height="66" rx="7"/><rect x="447" y="103" width="120" height="66" rx="7"/><rect x="599" y="103" width="120" height="66" rx="7"/></g>
+<g stroke="#334155" fill="none" stroke-width="2" marker-end="url(#a)">
+<path d="M107 136H141"/><path d="M263 136H293"/><path d="M415 136H445"/><path d="M567 136H597"/><path d="M203 169V202"/><path d="M355 169V202"/><path d="M507 169V202"/><path d="M659 169V202"/><path d="M719 224H763"/></g>
+<text x="57" y="142">当前词元</text>
+<g font-weight="bold"><text x="203" y="129">第 1 拍</text><text x="355" y="129">第 2 拍</text><text x="507" y="129">第 3 拍</text><text x="659" y="129">第 4 拍</text></g>
+<g font-size="15"><text x="203" y="153">更新记忆</text><text x="355" y="153">查询 1</text><text x="507" y="153">查询 2</text><text x="659" y="153">查询 3</text></g>
+<rect x="143" y="204" width="576" height="40" rx="7" fill="#f8e8dc"/><text x="431" y="230" fill="#90401b">各词领地的电位　×　各拍读出权重</text><text x="833" y="230">下一词分布</text>
+</g></svg>

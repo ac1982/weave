@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 258" width="920" height="258" role="img" aria-labelledby="title">
+<title id="title">One token through Cortex v3.3</title>
+<defs>
+ <marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#334155"/></marker>
+ <marker id="b" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#146790"/></marker>
+</defs>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle" font-size="15" fill="#203245">
+<rect width="920" height="258" rx="12" fill="#f6f8fa"/>
+<g stroke="#146790" stroke-width="2" fill="none" marker-end="url(#b)">
+<path d="M110 36H170"/><path d="M716 36H797"/><path d="M203 104V60"/>
+<path d="M355 58V101"/><path d="M507 58V101"/><path d="M659 58V101"/></g>
+<rect x="170" y="14" width="546" height="44" rx="8" fill="#dcecf5"/>
+<g fill="#11577b"><text x="58" y="42">Prior state</text><text x="443" y="42" font-weight="bold">Shared memory Bₜ  ·  write once, then read</text><text x="853" y="42">Next state</text></g>
+<g fill="#fff" stroke="#b3c2ce"><rect x="143" y="103" width="120" height="66" rx="7"/><rect x="295" y="103" width="120" height="66" rx="7"/><rect x="447" y="103" width="120" height="66" rx="7"/><rect x="599" y="103" width="120" height="66" rx="7"/></g>
+<g stroke="#334155" fill="none" stroke-width="2" marker-end="url(#a)">
+<path d="M107 136H141"/><path d="M263 136H293"/><path d="M415 136H445"/><path d="M567 136H597"/><path d="M203 169V202"/><path d="M355 169V202"/><path d="M507 169V202"/><path d="M659 169V202"/><path d="M719 224H763"/></g>
+<text x="57" y="142">Input token</text>
+<g font-weight="bold"><text x="203" y="129">Tick 1</text><text x="355" y="129">Tick 2</text><text x="507" y="129">Tick 3</text><text x="659" y="129">Tick 4</text></g>
+<g font-size="15"><text x="203" y="153">Write</text><text x="355" y="153">Query 1</text><text x="507" y="153">Query 2</text><text x="659" y="153">Query 3</text></g>
+<rect x="143" y="204" width="576" height="40" rx="7" fill="#f8e8dc"/><text x="431" y="230" fill="#90401b">Local vocabulary scores weighted by tick</text><text x="833" y="230">Next-token scores</text>
+</g></svg>

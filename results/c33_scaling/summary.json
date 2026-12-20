@@ -1,0 +1,126 @@
+{
+  "observed": [
+    {
+      "n": 39295005,
+      "tokens": 400031744,
+      "aligned": 40.29,
+      "aligned_tasks": {
+        "lambada_openai": 13.2,
+        "piqa": 53.86,
+        "hellaswag": 27.45,
+        "arc_easy": 36.03,
+        "winogrande": 49.17,
+        "sciq": 62.0
+      },
+      "raw": null,
+      "raw_tasks": null,
+      "sources": [
+        "north_south_30m/result_cortex_v33.json"
+      ],
+      "tokens_per_param": 10.180218681738303
+    },
+    {
+      "n": 83306955,
+      "tokens": 2000027648,
+      "raw": 45.555016588489394,
+      "aligned": 43.825475834521626,
+      "aligned_tasks": {
+        "lambada_openai": 20.376479720551135,
+        "piqa": 56.90968443960826,
+        "hellaswag": 28.380800637323244,
+        "arc_easy": 38.552188552188554,
+        "winogrande": 51.93370165745856,
+        "sciq": 66.8
+      },
+      "raw_tasks": {
+        "lambada_openai": 20.376479720551135,
+        "piqa": 58.16104461371056,
+        "hellaswag": 27.44473212507469,
+        "arc_easy": 41.41414141414141,
+        "winogrande": 51.93370165745856,
+        "sciq": 74.0
+      },
+      "sources": [
+        "weave_80m_embryo_v3_c33/weave_80m_embryo_v3_c33.json",
+        "weave_80m_embryo_v3_c33/eval_80m_embryo_v3_c33_2b_lm_harness_full.json"
+      ],
+      "tokens_per_param": 24.007931246556787
+    },
+    {
+      "n": 351068747,
+      "tokens": 7000031232,
+      "raw": 48.14206707673512,
+      "aligned": 46.42762633731835,
+      "aligned_tasks": {
+        "lambada_openai": 22.452940034931107,
+        "piqa": 60.50054406964092,
+        "hellaswag": 29.764987054371637,
+        "arc_easy": 43.77104377104377,
+        "winogrande": 50.27624309392266,
+        "sciq": 71.8
+      },
+      "raw_tasks": {
+        "lambada_openai": 22.452940034931107,
+        "piqa": 60.772578890097925,
+        "hellaswag": 28.370842461661024,
+        "arc_easy": 47.97979797979798,
+        "winogrande": 50.27624309392266,
+        "sciq": 79.0
+      },
+      "sources": [
+        "weave_350m_gen1_v3_c33/weave_350m_gen1_v3_c33.json",
+        "weave_350m_gen1_v3_c33/evals/eval_350m_gen1_v3_c33_7b_lm_harness_full.json"
+      ],
+      "tokens_per_param": 19.939203622702422
+    }
+  ],
+  "forecast": [
+    {
+      "n": 1000000000,
+      "assumed_tokens": 20000000000,
+      "aligned": 48.32123501152567,
+      "raw": 50.02468733251556,
+      "saturation": 47.010895027665754,
+      "long_slope": 49.36143512952541
+    },
+    {
+      "n": 5000000000,
+      "assumed_tokens": 100000000000,
+      "aligned": 51.23270193670325,
+      "raw": 52.919259311421705,
+      "saturation": 47.2888914972668,
+      "long_slope": 53.872233680277546
+    },
+    {
+      "n": 32000000000,
+      "assumed_tokens": 640000000000,
+      "aligned": 54.5907377829257,
+      "raw": 56.2578088173705,
+      "saturation": 47.35584576802763,
+      "long_slope": 59.074911099527306
+    }
+  ],
+  "units": "scores in percent, changes in percentage points",
+  "assumptions": "Base models at 20 tokens per parameter, continued training quality. Scenario lines are not statistical intervals.",
+  "aligned_metric": "mean of acc_norm when present, otherwise acc",
+  "raw_metric": "mean of acc",
+  "recent_pp_per_doubling": 1.2539005542800066,
+  "raw_pp_per_doubling": 1.246624296970989,
+  "long_pp_per_doubling": 1.942695194000379,
+  "early_pp_per_doubling": 3.2612352650174277,
+  "saturation_parameters": {
+    "exponent": 0.920610492696581,
+    "amplitude": 0.9430223850563481
+  },
+  "early_projection_at_351M": 50.59333709404258,
+  "early_error_pp": 4.165710756724231,
+  "gains_83_to_351": {
+    "lambada_openai": 2.076460314379972,
+    "piqa": 3.5908596300326536,
+    "hellaswag": 1.3841864170483937,
+    "arc_easy": 5.218855218855218,
+    "winogrande": -1.6574585635359043,
+    "sciq": 5.0
+  },
+  "arc_sciq_share_of_net_gain": 0.654513462862881
+}

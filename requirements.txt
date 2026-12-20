@@ -1,0 +1,8 @@
+# Install a CUDA-compatible PyTorch + Triton pair for your GPU first.
+torch
+triton
+numpy
+Pillow
+tokenizers
+zstandard
+safetensors
